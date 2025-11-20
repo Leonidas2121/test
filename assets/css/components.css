@@ -1,0 +1,277 @@
+/* Base buttons */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-btn-pill);
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Primary */
+.btn-primary {
+    background: var(--color-btn-primary-bg);
+    color: var(--color-btn-primary-text);
+}
+.btn-primary:hover {
+    background: var(--color-btn-primary-bg-hover);
+}
+
+/* Secondary */
+.btn-secondary {
+    background: var(--color-btn-secondary-bg);
+    color: var(--color-btn-secondary-text);
+}
+.btn-secondary:hover {
+    background: var(--color-btn-secondary-bg-hover);
+}
+
+/* NAV CTA BUTTON – βάση */
+.btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-btn-nav-text);
+    transition: 0.3s ease;
+}
+
+/* ΠΟΛΥ ΣΗΜΑΝΤΙΚΟ: override του .main-nav a */
+.main-nav .btn-nav {
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-btn-nav);
+    box-shadow: var(--shadow-btn-elevated);
+}
+
+/* Κουμπί Εγγραφή – Πάνω στο HERO */
+.site-header:not(.scrolled) .btn-nav {
+    background: var(--color-btn-nav-hero-bg);
+}
+.site-header:not(.scrolled) .btn-nav:hover {
+    background: var(--color-btn-nav-hero-bg-hover);
+}
+
+/* Κουμπί Εγγραφή – ΜΕ scroll */
+.site-header.scrolled .btn-nav {
+    background: var(--color-btn-nav-scrolled-bg);
+}
+.site-header.scrolled .btn-nav:hover {
+    background: var(--color-btn-nav-scrolled-bg-hover);
+}
+
+/* Καρτέλες κατηγοριών / μαθημάτων */
+.category-card,
+.course-card,
+.book-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 1rem;
+}
+
+
+.page-courses .course-card {
+    background: var(--color-courses-card-bg);
+    border: 1px solid var(--color-courses-card-border);
+    box-shadow: var(--shadow-courses-card);
+}
+
+.page-courses .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+}
+
+
+.page-courses .filter-group label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.page-courses .filter-group select,
+.page-courses .filter-group input[type="text"] {
+    background: #f1f5f9;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-soft);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.page-courses .filter-group select:focus,
+.page-courses .filter-group input[type="text"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    background: #ffffff;
+}
+
+
+
+
+/* Απλοί text σύνδεσμοι */
+.text-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* Εικόνες */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.team-member img {
+    width: 100%;
+    height: auto;
+    max-width: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* --- Courses page: filters (pills) --- */
+
+.course-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-soft);
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.course-filter:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+}
+
+.course-filter.is-active {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+}
+
+/* --- Course card: τίτλοι, header, badges, meta --- */
+
+.course-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.course-card-title {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.course-card-subtitle {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 0.4rem;
+}
+
+.course-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: flex-end;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Επίπεδα δυσκολίας */
+.badge--beginner {
+    background: var(--color-badge-beginner-bg);
+    color: var(--color-badge-beginner-text);
+}
+
+.badge--intermediate {
+    background: var(--color-badge-intermediate-bg);
+    color: var(--color-badge-intermediate-text);
+}
+
+.badge--advanced {
+    background: var(--color-badge-advanced-bg);
+    color: var(--color-badge-advanced-text);
+}
+
+.course-meta {
+    margin-top: 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.course-actions {
+    margin-top: 0.75rem;
+}
+
+/* Στυλ για ομάδες φίλτρων */
+.filter-group label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-muted);
+}
+
+.filter-group select,
+.filter-group input[type="text"] {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-soft);
+    font-size: 0.9rem;
+    outline: none;
+    background: #ffffff;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input[type="text"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+    background: #ffffff;
+}
+

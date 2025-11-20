@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>eLearn IT - Μαθήματα</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body data-page="courses" class="page-courses">
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-text">E-LEARN IT</span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="main-nav">
+            ☰
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Κύρια πλοήγηση">
+            <!-- ΚΟΥΜΠΙ Χ ΜΕΣΑ ΣΤΟ MENU (φαίνεται μόνο σε mobile) -->
+            <button class="nav-close" aria-label="Κλείσιμο μενού">✖</button>
+            <ul>
+                <li><a href="index.html">Αρχική</a></li>
+                <li><a href="courses.html" class="active">Μαθήματα</a></li>
+                <li><a href="books.html">Βιβλία</a></li>
+                <li><a href="about.html">Ποιοι είμαστε</a></li>
+                <li><a href="register.html" class="btn-nav">Εγγραφή</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Εισαγωγικό section για τη σελίδα Μαθημάτων -->
+    <section class="hero hero--courses" id="all-courses">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <h1>Όλα τα Μαθήματα Πληροφορικής</h1>
+            <p>
+                Ανακάλυψε οργανωμένα online μαθήματα σε βασικούς τομείς της Πληροφορικής:
+                προγραμματισμό, δίκτυα, ασφάλεια και βάσεις δεδομένων.
+            </p>
+            <p>
+                Ξεκίνα από το επίπεδο που σου ταιριάζει και προχώρα βήμα-βήμα.
+            </p>
+
+           
+
+        </div>
+    </div>
+</section>
+
+    <!-- Φίλτρα μαθημάτων -->
+    <section class="courses-filters" aria-label="Φίλτρο και αναζήτηση μαθημάτων">
+        <div class="container">
+            <form id="course-filters-form" class="filters-form">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label for="filter-category">Κατηγορία</label>
+                        <select id="filter-category">
+                            <option value="">Όλες</option>
+                            <option value="programming">Προγραμματισμός</option>
+                            <option value="networks">Δίκτυα</option>
+                            <option value="security">Ασφάλεια</option>
+                            <option value="databases">Βάσεις Δεδομένων</option>
+                            <option value="software">Μηχανική Λογισμικού</option>
+                            <option value="ai">Τεχνητή Νοημοσύνη</option>
+                            <option value="ml">Machine Learning</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-level">Επίπεδο</label>
+                        <select id="filter-level">
+                            <option value="">Όλα</option>
+                            <option value="beginner">Αρχάριο</option>
+                            <option value="intermediate">Μεσαίο</option>
+                            <option value="advanced">Προχωρημένο</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-format">Μορφή</label>
+                        <select id="filter-format">
+                            <option value="">Όλες</option>
+                            <option value="video">Βίντεο</option>
+                            <option value="seminar">Σεμινάρια</option>
+                            <option value="project">Projects</option>
+                            <option value="lab">Εργαστήρια</option>
+                            <option value="demo">Demo / Μελέτες</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label for="filter-duration">Διάρκεια</label>
+                        <select id="filter-duration">
+                            <option value="">Όλες</option>
+                            <option value="short">Έως 4 εβδομάδες</option>
+                            <option value="medium">5–8 εβδομάδες</option>
+                            <option value="long">9+ εβδομάδες</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-language">Γλώσσα</label>
+                        <select id="filter-language">
+                            <option value="">Όλες</option>
+                            <option value="el">Ελληνικά</option>
+                            <option value="eng">Αγγλικά</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group filter-group--search">
+                        <label for="filter-search">Αναζήτηση</label>
+                        <input type="text" id="filter-search" placeholder="Τίτλος ή λέξη-κλειδί...">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- Κατηγορία: Προγραμματισμός -->
+    <section class="featured-section courses-category" id="programming">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Προγραμματισμού</h2>
+                <p>Ξεκίνα από τα βασικά και φτάσε μέχρι την ανάπτυξη σύνθετων εφαρμογών.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- Course 1 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στον Προγραμματισμό με Python</h3>
+                            <p class="course-card-subtitle">Απόλυτα αρχάριοι • Καμία προηγούμενη γνώση</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε τις βασικές έννοιες του προγραμματισμού (μεταβλητές, δομές ελέγχου,
+                        συναρτήσεις) χρησιμοποιώντας την Python, μία από τις πιο φιλικές και
+                        δημοφιλείς γλώσσες.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 2 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="intermediate"
+                    data-format="project"
+                    data-duration-weeks="8"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Web Development με HTML, CSS &amp; JavaScript</h3>
+                            <p class="course-card-subtitle">Front-end ανάπτυξη ιστοσελίδων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Δημιούργησε μοντέρνες, responsive ιστοσελίδες. Μάθε πώς δομείται η σελίδα με HTML,
+                        πώς μορφοποιείται με CSS και πώς γίνεται διαδραστική με JavaScript.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 8 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Προαπαιτούμενα: Βασικός χειρισμός Η/Υ</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Δες λεπτομέρειες μαθήματος</a>
+                    </div>
+                </article>
+
+                <!-- Course 3 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="10"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Αλγόριθμοι &amp; Δομές Δεδομένων</h3>
+                            <p class="course-card-subtitle">Σχεδίαση αποδοτικών λύσεων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εμβάθυνε σε θεμελιώδεις αλγορίθμους και δομές δεδομένων. Μάθε να αναλύεις
+                        την πολυπλοκότητα και να επιλέγεις τις κατάλληλες τεχνικές για κάθε πρόβλημα.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 10 εβδομάδες</span>
+                        <span>Μορφή: Διαλέξεις + εργαστήρια</span>
+                        <span>Προαπαιτούμενα: Βασικός προγραμματισμός</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                                <!-- Course 4 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="7"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Αντικειμενοστρεφής Προγραμματισμός με Java</h3>
+                            <p class="course-card-subtitle">Κλάσεις, αντικείμενα και κληρονομικότητα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε τις βασικές αρχές του OOP, πώς δομούμε κώδικα σε κλάσεις
+                        και πώς εφαρμόζουμε κληρονομικότητα, πολυμορφισμό και interfaces.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 7 εβδομάδες</span>
+                        <span>Μορφή: Διαλέξεις + εργαστήρια</span>
+                        <span>Προαπαιτούμενα: Βασικός προγραμματισμός</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 5 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="8"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στον Προγραμματισμό με C</h3>
+                            <p class="course-card-subtitle">Γλώσσα χαμηλού επιπέδου και μνήμη</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε τη C, δείκτες, δυναμική μνήμη και βασικές δομές δεδομένων
+                        σε περιβάλλον κοντά στο λειτουργικό σύστημα.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 8 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια σε C</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 6 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στη JavaScript</h3>
+                            <p class="course-card-subtitle">Γλώσσα του web browser</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε σύνταξη, DOM, events και βασικές τεχνικές χειρισμού της σελίδας
+                        από την πλευρά του πελάτη.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 7 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="intermediate"
+                    data-format="project"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ανάπτυξη REST APIs με Node.js</h3>
+                            <p class="course-card-subtitle">Back-end προγραμματισμός σε JavaScript</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Δημιούργησε RESTful υπηρεσίες, διαχειρίσου αιτήματα HTTP και
+                        σύνδεσε τη λογική σου με βάσεις δεδομένων.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 8 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στην Ανάπτυξη Desktop Εφαρμογών</h3>
+                            <p class="course-card-subtitle">GUI προγραμματισμός</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς δημιουργούμε γραφικές εφαρμογές για υπολογιστές,
+                        με μενού, κουμπιά και φόρμες εισαγωγής δεδομένων.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo + εργαστήρια</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 9 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στη Μηχανική Λογισμικού για Προγραμματιστές</h3>
+                            <p class="course-card-subtitle">Από τον κώδικα στην οργάνωση έργων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς οργανώνεται ένα έργο, πώς τεκμηριώνεται ο κώδικας
+                        και πώς συνεργάζονται ομάδες ανάπτυξης.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Σεμινάρια + παραδείγματα</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 10 -->
+                <article class="course-card"
+                    data-category="programming"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Τεστ Μονάδας &amp; Ποιότητα Κώδικα</h3>
+                            <p class="course-card-subtitle">Αξιόπιστος κώδικας στην πράξη</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε πώς γράφουμε test cases, χρησιμοποιούμε frameworks testing
+                        και βελτιώνουμε την αξιοπιστία των εφαρμογών μας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Code labs</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Κατηγορία: Δίκτυα -->
+    <section class="featured-section courses-category" id="networks">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Δικτύων</h2>
+                <p>Κατανόησε πώς επικοινωνούν οι υπολογιστές μεταξύ τους.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- Course 1 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στα Δίκτυα Υπολογιστών</h3>
+                            <p class="course-card-subtitle">Το ιδανικό πρώτο μάθημα για δίκτυα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε τις βασικές έννοιες των δικτύων: τοπικά δίκτυα, internet, πρωτόκολλα
+                        TCP/IP, διευθυνσιοδότηση και βασικές τοπολογίες.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + quiz</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 2 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="7"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Routing &amp; Switching</h3>
+                            <p class="course-card-subtitle">Δικτυακή υποδομή σε βάθος</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Ασχολήσου με ρυθμίσεις δρομολογητών και switch, VLANs, στατικές και δυναμικές
+                        δρομολογήσεις και πρακτικά σενάρια εγκατάστασης.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 7 εβδομάδες</span>
+                        <span>Μορφή: Εργαστηριακές ασκήσεις</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Δες λεπτομέρειες μαθήματος</a>
+                    </div>
+                </article>
+
+                <!-- Course 3 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ασύρματα Δίκτυα &amp; Wi-Fi</h3>
+                            <p class="course-card-subtitle">Σχεδιασμός και βελτιστοποίηση ασύρματων υποδομών</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Κάλυψε έννοιες όπως φάσμα συχνοτήτων, ασύρματα πρότυπα, ασφάλεια Wi-Fi και
+                        βέλτιστες πρακτικές για καλή κάλυψη και απόδοση.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Demo + μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                                <!-- Course 4 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Διευθυνσιοδότηση IPv4 &amp; IPv6</h3>
+                            <p class="course-card-subtitle">Subnetting και σχεδιασμός διευθύνσεων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εξάσκηση σε subnet masks, CIDR, IPv6 και κατανομή διευθύνσεων
+                        σε δίκτυα διαφορετικού μεγέθους.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 5 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ασφάλεια Δικτύων</h3>
+                            <p class="course-card-subtitle">Firewall, IDS/IPS και πολιτικές ασφαλείας</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εισαγωγή σε τεχνικές προστασίας δικτυακών υποδομών και
+                        μηχανισμούς ανίχνευσης επιθέσεων.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo + εργαστήρια</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 6 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="3"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Βασικά Εργαλεία Ανάλυσης Δικτύων</h3>
+                            <p class="course-card-subtitle">Ping, traceroute, Wireshark κ.ά.</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε να χρησιμοποιείς εργαλεία εντοπισμού προβλημάτων και
+                        ανάλυσης κίνησης σε πραγματικά σενάρια.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 3 εβδομάδες</span>
+                        <span>Μορφή: Hands-on εργαστήρια</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 7 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">VPN &amp; Απομακρυσμένη Πρόσβαση</h3>
+                            <p class="course-card-subtitle">Ασφαλείς συνδέσεις χρηστών και γραφείων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Στήσε και διαχειρίσου VPN συνδέσεις για πρόσβαση σε εσωτερικούς πόρους
+                        από απομακρυσμένα σημεία.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια σε virtual lab</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 8 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="intermediate"
+                    data-format="project"
+                    data-duration-weeks="6"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Σχεδιασμός Δικτύων Μικρών Επιχειρήσεων</h3>
+                            <p class="course-card-subtitle">Από τις ανάγκες στο υλοποιημένο δίκτυο</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Σχεδίασε ένα ολοκληρωμένο τοπολογικό σχέδιο με switches, routers,
+                        VLANs και ασύρματη πρόσβαση.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 9 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Monitoring &amp; Διαχείριση Δικτύων</h3>
+                            <p class="course-card-subtitle">SNMP, logs και dashboards</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς παρακολουθούμε την απόδοση, εντοπίζουμε συμβάντα
+                        και δημιουργούμε αναφορές για administrators.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo εργαλείων monitoring</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 10 -->
+                <article class="course-card"
+                    data-category="networks"
+                    data-level="advanced"
+                    data-format="video"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στο VoIP &amp; Ενοποιημένες Επικοινωνίες</h3>
+                            <p class="course-card-subtitle">Φωνή πάνω από IP δίκτυα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Βασικές έννοιες VoIP, πρωτόκολλα σηματοδοσίας και πρακτικά
+                        παραδείγματα υλοποίησης τηλεφωνίας μέσω δικτύου.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + demo βίντεο</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Κατηγορία: Ασφάλεια -->
+    <section class="featured-section courses-category" id="security">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Ασφάλειας Πληροφοριών</h2>
+                <p>Μάθε πώς να προστατεύεις συστήματα, δεδομένα και χρήστες.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- Course 1 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στην Κυβερνοασφάλεια</h3>
+                            <p class="course-card-subtitle">Απειλές, τρωτά σημεία και βασικές άμυνες</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε βασικά είδη επιθέσεων (phishing, malware, social engineering) και τις
+                        θεμελιώδεις πρακτικές προστασίας σε επίπεδο χρήστη και οργανισμού.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + παραδείγματα</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 2 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Κρυπτογραφία στην Πράξη</h3>
+                            <p class="course-card-subtitle">Από συμμετρικά κλειδιά μέχρι PKI</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς λειτουργεί η κρυπτογραφία, οι αλγόριθμοι και τα πρωτόκολλα που τη
+                        χρησιμοποιούν (TLS, VPN, ψηφιακές υπογραφές) με πρακτικά παραδείγματα.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Δες λεπτομέρειες μαθήματος</a>
+                    </div>
+                </article>
+
+                <!-- Course 3 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="8"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στο Ethical Hacking</h3>
+                            <p class="course-card-subtitle">Ελεγχόμενοι έλεγχοι ασφάλειας</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε τις βασικές τεχνικές διείσδυσης (reconnaissance, exploitation) σε
+                        ελεγχόμενο περιβάλλον, με έμφαση στην ηθική και τις καλές πρακτικές.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 8 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια σε virtual lab</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                                <!-- Course 4 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Διαχείριση Κινδύνων &amp; Πολιτικές Ασφάλειας</h3>
+                            <p class="course-card-subtitle">Οργάνωση της ασφάλειας σε επίπεδο οργανισμού</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς εντοπίζουμε, αξιολογούμε και διαχειριζόμαστε κινδύνους,
+                        καθώς και πώς ορίζουμε πολιτικές ασφαλείας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Σεμινάρια</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 5 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Secure Coding για Προγραμματιστές</h3>
+                            <p class="course-card-subtitle">Ασφαλείς πρακτικές ανάπτυξης λογισμικού</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εντόπισε συνήθη σφάλματα ασφάλειας στον κώδικα και εφάρμοσε
+                        τεχνικές αποφυγής ευπαθειών.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Κώδικας + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 6 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ασφάλεια Δικτύων σε Βάθος</h3>
+                            <p class="course-card-subtitle">Υλοποίηση πολυεπίπεδων μηχανισμών άμυνας</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Firewall policies, DMZ, VPN, IDS/IPS και πρακτικά σενάρια
+                        επιθέσεων και άμυνας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια σε lab</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 7 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Web Application Security</h3>
+                            <p class="course-card-subtitle">OWASP Top 10 και τεχνικές προστασίας</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        SQL injection, XSS, CSRF και άλλες ευπάθειες web εφαρμογών,
+                        με παραδείγματα εκμετάλλευσης και άμυνας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Hands-on lab</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 8 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Διαχείριση Περιστατικών Ασφάλειας</h3>
+                            <p class="course-card-subtitle">Incident response &amp; forensics</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Πώς διαχειριζόμαστε ένα συμβάν, από τον εντοπισμό μέχρι
+                        την ανάλυση και την αποκατάσταση.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 9 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Security Operations &amp; SIEM</h3>
+                            <p class="course-card-subtitle">Παρακολούθηση και ανάλυση συμβάντων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Χρησιμοποίησε εργαλεία SIEM, κατανόησε logs και δες πώς λειτουργεί
+                        ένα Security Operations Center (SOC).
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo εργαλείων</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 10 -->
+                <article class="course-card"
+                    data-category="security"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ιδιωτικότητα, Κανονισμοί &amp; GDPR</h3>
+                            <p class="course-card-subtitle">Νομικό πλαίσιο και πρακτικές συμμόρφωσης</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε βασικές έννοιες προστασίας προσωπικών δεδομένων και
+                        πρακτικά βήματα για συμμόρφωση με τον GDPR.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Σεμινάρια + παραδείγματα</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Κατηγορία: Βάσεις Δεδομένων -->
+    <section class="featured-section courses-category" id="databases">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Βάσεων Δεδομένων</h2>
+                <p>Οργάνωσε και αξιοποίησε δεδομένα αποτελεσματικά.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- Course 1 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Σχεσιακές Βάσεις Δεδομένων &amp; SQL</h3>
+                            <p class="course-card-subtitle">Από το μοντέλο μέχρι τα ερωτήματα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--beginner">Αρχάριο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς σχεδιάζουμε πίνακες, σχέσεις και πώς γράφουμε βασικά αλλά και
+                        προχωρημένα SQL ερωτήματα για ανάκτηση και τροποποίηση δεδομένων.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + εργαστήρια</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 2 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">NoSQL &amp; Big Data Βάσεις</h3>
+                            <p class="course-card-subtitle">Σύγχρονες προσεγγίσεις αποθήκευσης δεδομένων</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Γνώρισε βασικές κατηγορίες NoSQL (document, key-value, column), πλεονεκτήματα,
+                        μειονεκτήματα και σενάρια χρήσης σε εφαρμογές μεγάλης κλίμακας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo + μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Δες λεπτομέρειες μαθήματος</a>
+                    </div>
+                </article>
+
+                <!-- Course 3 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="advanced"
+                    data-format="project"
+                    data-duration-weeks="7"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Μοντελοποίηση Δεδομένων για Εφαρμογές</h3>
+                            <p class="course-card-subtitle">Από τις απαιτήσεις στο schema</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Σύνδεσε τις απαιτήσεις της εφαρμογής με ένα σωστά σχεδιασμένο σχήμα βάσης.
+                        Κανονικοποίηση, constraints και βέλτιστες πρακτικές σχεδίασης.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 7 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                                <!-- Course 4 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Προχωρημένα SQL Ερωτήματα</h3>
+                            <p class="course-card-subtitle">JOIN, υποερωτήματα και παράθυρα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εμβάθυνε σε σύνθετα JOIN, nested queries, window functions και τεχνικές
+                        για πιο αποδοτική και εκφραστική χρήση της SQL.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + ασκήσεις</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 5 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Διαχείριση Βάσεων Δεδομένων (DBA)</h3>
+                            <p class="course-card-subtitle">Backup, restore και συντήρηση</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε πώς ρυθμίζεται ένας DB server, πώς οργανώνονται αντίγραφα ασφαλείας,
+                        πώς γίνεται αποκατάσταση και βασική παρακολούθηση.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια σε πραγματικά συστήματα</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 6 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Βελτιστοποίηση Απόδοσης &amp; Indexing</h3>
+                            <p class="course-card-subtitle">Γρήγορα ερωτήματα σε μεγάλα δεδομένα</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Κατανόησε πώς λειτουργούν τα indexes, τα execution plans
+                        και οι τεχνικές tuning για γρήγορη εκτέλεση ερωτημάτων.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Demo + μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 7 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Συναλλαγές &amp; Ταυτοχρονισμός</h3>
+                            <p class="course-card-subtitle">ACID, locks και isolation levels</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Εμβάθυνε στις συναλλαγές, στα επίπεδα απομόνωσης, στα προβλήματα
+                        ταυτοχρονισμού και στο πώς τα χειρίζονται τα σύγχρονα DBMS.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + εργαστηριακά σενάρια</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 8 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Data Warehousing &amp; OLAP</h3>
+                            <p class="course-card-subtitle">Αποθήκες δεδομένων και αναλύσεις</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Μάθε τη διαφορά OLTP/OLAP, σχεδίασε απλά data marts και
+                        κατανόησε πώς λειτουργούν οι πολυδιάστατες αναλύσεις.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Μελέτες περίπτωσης + demo</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 9 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ασφάλεια Βάσεων Δεδομένων</h3>
+                            <p class="course-card-subtitle">Δικαιώματα, κρυπτογράφηση και έλεγχος πρόσβασης</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--intermediate">Μεσαίο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Ρύθμιση ρόλων, δικαιωμάτων, audit logs και βασικές τεχνικές
+                        προστασίας των δεδομένων σε επίπεδο βάσης.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Demo + ασκήσεις</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+                <!-- Course 10 -->
+                <article class="course-card"
+                    data-category="databases"
+                    data-level="advanced"
+                    data-format="project"
+                    data-duration-weeks="6"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Μεταφορά &amp; Ενοποίηση Δεδομένων</h3>
+                            <p class="course-card-subtitle">ETL, migration και integration</p>
+                        </div>
+                        <div class="course-badges">
+                            <span class="badge badge--advanced">Προχωρημένο</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Σχεδίασε διαδικασίες ETL, μετέφερε δεδομένα μεταξύ συστημάτων
+                        και ενοποίησε ετερογενείς πηγές πληροφορίας.
+                    </p>
+
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Κατηγορία: Μηχανική Λογισμικού -->
+    <section class="featured-section courses-category" id="software">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Μηχανικής Λογισμικού</h2>
+                <p>Από την ανάλυση απαιτήσεων μέχρι την αρχιτεκτονική και τη συντήρηση.</p>
+            </header>
+
+            <div class="cards-grid">
+                <article class="course-card"
+                    data-category="software"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στη Μηχανική Λογισμικού</h3>
+                            <p class="course-card-subtitle">Βασικές έννοιες και κύκλος ζωής λογισμικού</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>Γνώρισε τις βασικές αρχές, ρόλους και φάσεις ενός έργου λογισμικού.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + quiz</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ανάλυση &amp; Απαιτήσεις Λογισμικού</h3>
+                            <p class="course-card-subtitle">Από την ιδέα στις προδιαγραφές</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Τεχνικές συλλογής, μοντελοποίησης και επικύρωσης απαιτήσεων.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Σχεδίαση με UML</h3>
+                            <p class="course-card-subtitle">Διαγράμματα κλάσεων, περιπτώσεων χρήσης κ.ά.</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Μάθε να περιγράφεις συστήματα με διαγράμματα UML και best practices.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="3"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Agile &amp; Scrum στην Πράξη</h3>
+                            <p class="course-card-subtitle">Σύγχρονες ευέλικτες μεθοδολογίες</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>Κύριοι ρόλοι, τελετές και artifacts σε ένα agile project με Scrum.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 3 εβδομάδες</span>
+                        <span>Μορφή: Workshop</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="intermediate"
+                    data-format="project"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Δοκιμές Λογισμικού &amp; QA</h3>
+                            <p class="course-card-subtitle">Unit, integration, system &amp; acceptance tests</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Σχεδίασε στρατηγικές testing και αυτοματοποίησε ελέγχους ποιότητας.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="3"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Διαχείριση Εκδόσεων &amp; Git</h3>
+                            <p class="course-card-subtitle">Ροές εργασίας σε ομάδες ανάπτυξης</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>Μάθε Git, branches, pull requests και συνεργασία με GitHub/GitLab.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 3 εβδομάδες</span>
+                        <span>Μορφή: Hands-on</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Refactoring Κώδικα</h3>
+                            <p class="course-card-subtitle">Βελτίωση υπάρχοντος κώδικα με ασφάλεια</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Τεχνικές refactoring, code smells και συνεχή βελτίωση ποιότητας.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Παραδείγματα κώδικα</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Design Patterns</h3>
+                            <p class="course-card-subtitle">Κλασικά πρότυπα σχεδίασης σε OOP</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Singleton, Factory, Observer, Strategy και άλλα patterns στην πράξη.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Κώδικας + ασκήσεις</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Clean Code στην Πράξη</h3>
+                            <p class="course-card-subtitle">Αναγνώσιμος, συντηρήσιμος κώδικας</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Ονοματοδοσία, δομή, τεκμηρίωση και αρχές SOLID για καλύτερο κώδικα.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Code review labs</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="software"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Software Architecture</h3>
+                            <p class="course-card-subtitle">Επίπεδα, microservices και patterns αρχιτεκτονικής</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Αρχιτεκτονικές προσεγγίσεις, επιλογή τεχνολογιών και scalability.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Κατηγορία: Τεχνητή Νοημοσύνη -->
+    <section class="featured-section courses-category" id="ai">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Τεχνητής Νοημοσύνης</h2>
+                <p>Θεωρία και εφαρμογές της ΤΝ σε πραγματικά προβλήματα.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- 10 courses AI -->
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εισαγωγή στην Τεχνητή Νοημοσύνη</h3>
+                            <p class="course-card-subtitle">Τι είναι η ΤΝ και πού χρησιμοποιείται</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>Βασικές έννοιες, ιστορία και πεδία εφαρμογών της ΤΝ.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο μαθήματα</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Αλγόριθμοι Αναζήτησης &amp; Έξυπνοι Πράκτορες</h3>
+                            <p class="course-card-subtitle">State space, heuristics, planning</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>DFS, BFS, A*, πράκτορες, περιβάλλοντα και στόχοι.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + ασκήσεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Αναπαράσταση Γνώσης &amp; Συλλογιστική</h3>
+                            <p class="course-card-subtitle">Λογική, κανόνες, inference</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Propositional logic, first-order logic και μηχανισμοί συμπερασμού.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Διαλέξεις</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Νευρωνικά Δίκτυα</h3>
+                            <p class="course-card-subtitle">Perceptron, backpropagation, MLP</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Βασική θεωρία και υλοποίηση νευρωνικών δικτύων με Python.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Labs σε Jupyter</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="advanced"
+                    data-format="project"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Deep Learning</h3>
+                            <p class="course-card-subtitle">CNN, RNN, transformers</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Σύγχρονες αρχιτεκτονικές deep learning και εφαρμογές τους.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Επεξεργασία Φυσικής Γλώσσας (NLP)</h3>
+                            <p class="course-card-subtitle">Κείμενο, embeddings, language models</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Από tokenization μέχρι σύγχρονα μοντέλα μετασχηματιστών.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Κώδικας σε Python</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Υπολογιστική Όραση</h3>
+                            <p class="course-card-subtitle">Από φίλτρα εικόνας σε CNN</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div>
+                    </div>
+                    <p>Επεξεργασία εικόνας, ανίχνευση αντικειμένων και αναγνώριση.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Εργαστήρια</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">AI σε Παιχνίδια</h3>
+                            <p class="course-card-subtitle">Συμπεριφορά NPC και decision making</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div>
+                    </div>
+                    <p>Pathfinding, state machines και τεχνικές ΤΝ για game AI.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Demo σε engine</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="3"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Ηθική &amp; Κοινωνικές Πτυχές της ΤΝ</h3>
+                            <p class="course-card-subtitle">Bias, διαφάνεια, ρύθμιση</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>Συζήτηση για υπεύθυνη χρήση και επιπτώσεις της ΤΝ στην κοινωνία.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 3 εβδομάδες</span>
+                        <span>Μορφή: Σεμινάρια</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ai"
+                    data-level="beginner"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header">
+                        <div>
+                            <h3 class="course-card-title">Εργαλεία ΤΝ στην Πράξη</h3>
+                            <p class="course-card-subtitle">Χρήση έτοιμων υπηρεσιών AI</p>
+                        </div>
+                        <div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div>
+                    </div>
+                    <p>API, cloud AI services και ενσωμάτωση ΤΝ σε εφαρμογές.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Hands-on labs</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Κατηγορία: Machine Learning -->
+    <section class="featured-section courses-category" id="ml">
+        <div class="container">
+            <header class="section-header">
+                <h2>Μαθήματα Machine Learning</h2>
+                <p>Χτίσε μοντέλα πρόβλεψης και ανάλυσης δεδομένων.</p>
+            </header>
+
+            <div class="cards-grid">
+                <!-- 10 courses ML -->
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="beginner"
+                    data-format="video"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Εισαγωγή στο Machine Learning</h3>
+                        <p class="course-card-subtitle">Supervised, unsupervised, pipelines</p>
+                    </div><div class="course-badges"><span class="badge badge--beginner">Αρχάριο</span></div></div>
+                    <p>Επισκόπηση βασικών ιδεών ML και κύριων κατηγοριών αλγορίθμων.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Βίντεο + labs</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">ML με Python &amp; scikit-learn</h3>
+                        <p class="course-card-subtitle">Πρακτική υλοποίηση μοντέλων</p>
+                    </div><div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div></div>
+                    <p>Από την προετοιμασία δεδομένων μέχρι την αξιολόγηση μοντέλων.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Jupyter notebooks</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Παλινδρόμηση &amp; Ταξινόμηση</h3>
+                        <p class="course-card-subtitle">Linear, logistic, SVM</p>
+                    </div><div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div></div>
+                    <p>Μοντέλα πρόβλεψης συνεχών τιμών και κλάσεων, μετρήσεις απόδοσης.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Θεωρία + ασκήσεις</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Αλγόριθμοι Ομαδοποίησης</h3>
+                        <p class="course-card-subtitle">K-means, hierarchical, DBSCAN</p>
+                    </div><div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div></div>
+                    <p>Ανακάλυψε κρυφές δομές στα δεδομένα με unsupervised learning.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Labs σε πραγματικά δεδομένα</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="eng">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Επιλογή Χαρακτηριστικών &amp; Regularization</h3>
+                        <p class="course-card-subtitle">L1, L2, feature engineering</p>
+                    </div><div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div></div>
+                    <p>Πώς αποφεύγουμε το overfitting και κρατάμε τα πιο χρήσιμα features.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Hands-on</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="advanced"
+                    data-format="project"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Ensemble Methods</h3>
+                        <p class="course-card-subtitle">Random forests, boosting, bagging</p>
+                    </div><div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div></div>
+                    <p>Συνδυασμός μοντέλων για καλύτερη απόδοση σε σύνθετα προβλήματα.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Project-based</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="6"
+                    data-language="eng">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Αξιολόγηση Μοντέλων &amp; MLOps</h3>
+                        <p class="course-card-subtitle">Metrics, validation, deployment</p>
+                    </div><div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div></div>
+                    <p>Cross-validation, παραγωγικό περιβάλλον και παρακολούθηση μοντέλων.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 6 εβδομάδες</span>
+                        <span>Μορφή: Μελέτες περίπτωσης</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="advanced"
+                    data-format="seminar"
+                    data-duration-weeks="5"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Time Series &amp; Forecasting</h3>
+                        <p class="course-card-subtitle">Προβλέψεις σε χρονοσειρές</p>
+                    </div><div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div></div>
+                    <p>ARIMA, LSTM και τεχνικές πρόβλεψης για δεδομένα χρόνου.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Labs σε πραγματικά datasets</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="advanced"
+                    data-format="project"
+                    data-duration-weeks="5"
+                    data-language="eng">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">Recommender Systems</h3>
+                        <p class="course-card-subtitle">Συστήματά συστάσεων τύπου Netflix/Spotify</p>
+                    </div><div class="course-badges"><span class="badge badge--advanced">Προχωρημένο</span></div></div>
+                    <p>Collaborative filtering, content-based και υβριδικές προσεγγίσεις.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 5 εβδομάδες</span>
+                        <span>Μορφή: Project</span>
+                        <span>Γλώσσα: Αγγλικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+
+                <article class="course-card"
+                    data-category="ml"
+                    data-level="intermediate"
+                    data-format="seminar"
+                    data-duration-weeks="4"
+                    data-language="el">
+                    <div class="course-card-header"><div>
+                        <h3 class="course-card-title">ML σε Παραγωγικές Εφαρμογές</h3>
+                        <p class="course-card-subtitle">Από notebook σε API</p>
+                    </div><div class="course-badges"><span class="badge badge--intermediate">Μεσαίο</span></div></div>
+                    <p>Πακετάρισμα μοντέλων, REST APIs και χρήση σε πραγματικές υπηρεσίες.</p>
+                    <div class="course-meta">
+                        <span>Διάρκεια: 4 εβδομάδες</span>
+                        <span>Μορφή: Hands-on</span>
+                        <span>Γλώσσα: Ελληνικά</span>
+                    </div>
+                    <div class="course-actions"><a href="course-details.html" class="text-link">Περισσότερες πληροφορίες</a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+   
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span class="footer-logo">E-LEARN IT</span>
+
+        <p class="footer-copy">
+            © 2025 eLearn IT — Υπηρεσία Ηλεκτρονικής Μάθησης
+        </p>
+    </div>
+</footer>
+
+
+
+<!-- JS (ίδια με index για κοινή συμπεριφορά) -->
+<script src="assets/js/data/courses.js" defer></script>
+<script src="assets/js/ui/menu.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

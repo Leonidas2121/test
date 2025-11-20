@@ -1,0 +1,475 @@
+/* Βασικός container */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Header & nav */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;   /* πάνω από το menu */
+    background-color: var(--color-header-bg);
+    box-shadow: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* NAVBAR – Solid when scrolled */
+.site-header.scrolled {
+    background-color: var(--color-header-bg-scrolled);
+    box-shadow: var(--shadow-header);
+}
+
+/* Πάνω στο hero */
+.site-header:not(.scrolled) .main-nav a {
+    color: var(--color-nav-hero);
+}
+.site-header:not(.scrolled) .main-nav a:hover {
+    color: var(--color-nav-hero-hover);
+}
+.site-header:not(.scrolled) .logo-text {
+    color: var(--color-nav-hero);
+}
+
+/* Εσωτερικό header – MOBILE FIRST */
+.header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    margin-left: 0.75rem;
+}
+
+/* LOGO TEXT – gradient + μικρό glow */
+.logo-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--color-logo-gradient-start),
+        var(--color-logo-gradient-end)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* μικρό εφέ στο hover (σε desktop) */
+.logo-text:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(var(--shadow-logo-hover));
+}
+
+/* Mobile menu button */
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* NAV – default mobile κλειστό */
+.main-nav {
+    display: none; 
+}
+
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav a {
+    text-decoration: none;
+    display: block;
+    padding: 0.5rem 0;
+}
+
+/* ===== MOBILE NAVBAR (όταν είναι ανοιχτό) – MOBILE FIRST ===== */
+.main-nav.nav-open {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 80%;
+    max-width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--color-nav-mobile-bg);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0 0 12px;
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    box-shadow: -4px 0 25px rgba(0,0,0,0.35); /* προαιρετικά: μπορείς να το κάνεις var κι αυτό */
+}
+
+.nav-close {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: var(--color-nav-mobile-text);
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+}
+
+.main-nav.nav-open ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.main-nav.nav-open a {
+    color: var(--color-nav-mobile-text);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* HERO WITH BACKGROUND IMAGE */
+.hero {
+    width: 100%;
+    min-height: 420px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            var(--color-hero-overlay-start),
+            var(--color-hero-overlay-end)
+        ),
+        url('../img/banner.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 3rem 0;
+
+    border-radius: 0 0 var(--radius-page-bottom) var(--radius-page-bottom);
+}
+
+/* Παραλλαγή hero για τη σελίδα Μαθημάτων */
+.hero--courses {
+    background-image:
+        linear-gradient(
+            to right,
+            var(--color-hero-overlay-start),
+            var(--color-hero-overlay-end)
+        ),
+        url('../img/banner2.jpg'); /* νέο banner */
+
+    /* λίγο extra padding ώστε το κείμενο να μην κολλάει στο navbar */
+    padding-top: 4.5rem;
+}
+
+/* Παραλλαγή hero για τη σελίδα Ποιοι Είμαστε */
+.hero--about {
+    background-image:
+        linear-gradient(
+            to right,
+            var(--color-hero-overlay-start),
+            var(--color-hero-overlay-end)
+        ),
+        url('../img/banner3.webp');  /* νέο banner */
+
+    padding-top: 4.5rem; /* για να μην καλύπτεται από το fixed navbar */
+    padding-bottom: 3rem;
+    background-size: cover;
+    background-position: center;
+}
+
+
+
+/* Κείμενο πάνω από την εικόνα */
+.hero-text {
+    max-width: 600px;
+    color: var(--color-hero-text);
+    text-shadow: var(--shadow-hero-text);
+}
+
+.hero h1 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    line-height: 1.3;
+    font-family: var(--font-heading);
+}
+
+.hero p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+/* Buttons πάνω στο banner */
+.hero-actions .btn-primary,
+.hero-actions .btn-secondary {
+    margin-right: 0.5rem;
+}
+
+/* Εισαγωγική ενότητα κάτω από το hero */
+.intro-section {
+    padding: 2rem 0;
+    background: var(--color-surface);
+}
+
+/* Γενικό στυλ για sections με προτεινόμενα (μαθήματα/βιβλία) */
+.featured-section {
+    padding: 2rem 0;
+}
+
+/* Μικρό footer σε κάθε section */
+.section-footer-link {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* Sections */
+.section-header {
+    margin-bottom: 1rem;
+}
+
+.categories-grid,
+.cards-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+
+
+/* Extra spacing για σελίδες εσωτερικού περιεχομένου */
+.page-heading {
+    padding-top: 4.5rem; /* χώρος κάτω από το fixed header */
+}
+
+
+
+/* Ειδικό φόντο μόνο για τη σελίδα courses */
+
+
+/* Ενότητες μαθημάτων – χωρίς διαφορετικά background ανά κατηγορία */
+.page-courses .featured-section.courses-category {
+    padding: 3rem 0;
+    background: transparent;
+}
+
+
+
+/* Φίλτρα – χρησιμοποιούν τις μπλε μεταβλητές */
+.page-courses .courses-filters {
+    padding: 1.75rem 0 2.25rem;
+}
+
+.page-courses .filters-form {
+    background: var(--color-courses-filters-bg);
+    border-radius: 1rem;
+    border: 1px solid var(--color-courses-filters-border);
+    box-shadow: var(--shadow-soft);
+}
+
+
+.filters-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    /* ΝΕΟ - κάνει το panel όμορφο και μοντέρνο */
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border-soft);
+    box-shadow: var(--shadow-soft);
+}
+
+.filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.filter-group {
+    flex: 1 1 150px;
+}
+
+/* -------------------------
+   Minimal Footer
+----------------------------*/
+
+.site-footer {
+    background: var(--color-footer-bg);
+    border-top: 1px solid var(--color-border-soft);
+    padding: 1rem 0;            /* μικρό, καθαρό footer */
+    margin-top: 2rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+/* Footer logo */
+.footer-logo {
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+}
+
+/* Copyright text */
+.footer-copy {
+    color: var(--color-muted);
+    margin: 0;
+}
+
+
+
+/* --------- RESPONSIVE ----------- */
+@media (min-width: 768px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+     .filters-form {
+        gap: 0.75rem;
+    }
+
+    .filter-group--search {
+        flex: 2 1 260px;
+    }
+}
+
+/* Desktop - τρεις στήλες */
+@media (min-width: 1024px) {
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .hero-inner {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .hero-text {
+        flex: 1;
+    }
+
+    /* DESKTOP NAVBAR */
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+        position: static;
+        background: transparent;
+        padding: 0;
+    }
+
+    .main-nav ul {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .main-nav.nav-open {
+        position: static;
+        background: transparent;
+        padding: 0;
+    }
+
+    .nav-close {
+        display: none;
+    }
+
+    /* ΕΔΩ: αλλαγές χρώματος ΜΟΝΟ για DESKTOP */
+    .site-header.scrolled .main-nav a {
+        color: var(--color-nav-scrolled);
+    }
+
+        /* Underline animation για navbar links */
+    .site-header.scrolled .main-nav a:not(.btn-nav) {
+        position: relative;
+        text-decoration: none;
+    }
+
+    .site-header.scrolled .main-nav a:not(.btn-nav)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px; /* λίγο κάτω από το κείμενο */
+        width: 0%;
+        height: 2px;
+        background: var(--color-primary); /* μπλε primary */
+        transition: width 0.28s ease;
+        border-radius: 2px;
+    }
+
+    .site-header.scrolled .main-nav a:not(.btn-nav):hover::after {
+        width: 100%;
+    }
+
+
+    /* DESKTOP – hover effect πριν το scroll */
+    .site-header:not(.scrolled) .main-nav a:not(.btn-nav):hover {
+        color: var(--color-nav-hero-hover-strong);
+        transition: color 0.25s ease;
+    }
+
+  
+
+    .footer-inner {
+        flex-direction: column;
+        gap: 0.35rem;
+        text-align: center;
+    }
+
+
+    .categories-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    
+}
